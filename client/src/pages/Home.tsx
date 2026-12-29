@@ -122,7 +122,7 @@ function Build() {
           <div className="build-title">Crypto and AI, built on screen.</div>
           <p>
             No price calls and no hype. I take a protocol or an AI tool, build something real with it, and show what worked and what
-            didn't. Weekly on YouTube, daily notes on X.
+            didn't. Follow along on YouTube and X.
           </p>
         </div>
         <div className="cta-row">
