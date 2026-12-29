@@ -964,6 +964,11 @@ a.cred-title:hover {
   border: 1px solid var(--line);
   max-width: 900px;
 }
+.case-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
 .case-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
