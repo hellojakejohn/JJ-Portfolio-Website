@@ -2,15 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { Link } from 'wouter'
 import { SectionLink, SocialPills } from '../components/Chrome'
 import ProjectCard, { FeatureCard } from '../components/ProjectCard'
-import { credentials, email, projects, socials, stack, xChallenge } from '../data/site'
-
-function challengeDay(): number | null {
-  // Today's date in Saint Paul, as YYYY-MM-DD
-  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago' }).format(new Date())
-  const ms = Date.parse(today) - Date.parse(xChallenge.start)
-  const day = Math.floor(ms / 86_400_000) + 1
-  return day >= 1 && day <= xChallenge.days ? day : null
-}
+import { credentials, email, projects, socials, stack } from '../data/site'
 
 function Hero() {
   return (
@@ -42,14 +34,12 @@ function Hero() {
 }
 
 function Now() {
-  const day = challengeDay()
   return (
     <section className="wrap">
       <div className="now">
         <div className="now-prompt">$ cat now.txt</div>
         <div className="now-body">
-          building TripQuest · a teardown every Wednesday on YouTube · 2 posts a day on X
-          {day ? <span className="now-day"> · day {day} of {xChallenge.days}</span> : null}
+          shipping ReWork · building TripQuest · starting a YouTube channel on crypto and AI in January
         </div>
       </div>
     </section>
@@ -82,9 +72,9 @@ function Teardown() {
     <section className="wrap">
       <div className="teardown">
         <div>
-          <div className="kicker">EVERY WEDNESDAY</div>
+          <div className="kicker">COMING IN JANUARY</div>
           <div className="teardown-title">One crypto project, taken apart.</div>
-          <p>A thread on X and a screen-recorded walkthrough on YouTube. What it does, how it works, whether it holds up.</p>
+          <p>A thread on X and a screen-recorded walkthrough on YouTube, starting in January. What it does, how it works, whether it holds up.</p>
         </div>
         <div className="cta-row">
           <a className="btn btn-primary" href={x.href} target="_blank" rel="noreferrer">
@@ -105,8 +95,8 @@ function About() {
       <div className="about-text">
         <h2>About</h2>
         <p>
-          I'm Jake, a full-stack engineer in Saint Paul, MN. Before code I worked in kitchens and on film sets. I learned to build
-          through Metana's full-stack and Solidity programs, and I've been shipping since.
+          I'm Jake, a full-stack engineer in Saint Paul, MN. I learned to build through Metana's full-stack and Solidity programs and
+          have been shipping since.
         </p>
         <p>
           I work across the whole thing: contracts, APIs, the app people actually touch. I build fast with AI tooling like Claude
@@ -190,7 +180,7 @@ function Contact() {
     <section id="contact" className="wrap section contact">
       <div>
         <h2>Say hello</h2>
-        <p className="lede">Hiring, building something onchain, or want your project in a Wednesday teardown? Send a note.</p>
+        <p className="lede">Hiring, building something onchain, or want your project taken apart on video? Send a note.</p>
         <div className="email-row">
           <code className="email">{email}</code>
           <button type="button" className="btn btn-ghost btn-sm" onClick={copy}>

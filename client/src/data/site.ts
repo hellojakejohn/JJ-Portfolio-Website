@@ -29,9 +29,6 @@ export const socials = [
 
 export const email = 'hellojakejohn@gmail.com'
 
-// 200-day X challenge: 2 posts a day, Sep 24 2026 to Apr 11 2027.
-export const xChallenge = { start: '2026-09-24', days: 200 }
-
 export const projects: Project[] = [
   {
     slug: 'tripquest',
@@ -120,27 +117,28 @@ export const projects: Project[] = [
     slug: 'rework',
     name: 'ReWork',
     status: 'live',
-    statusLabel: 'Live · Full-stack capstone',
-    role: 'Metana Full-Stack capstone',
-    when: '2025',
-    oneLiner: 'AI resume optimizer. Upload, match to a job post, rewrite.',
-    image: '/img/rework.jpg',
+    statusLabel: 'Live · rework.careers',
+    role: 'Solo build',
+    when: '2025 to now',
+    oneLiner: 'Finds jobs that fit your resume, then tailors the resume to each one without making anything up.',
+    image: '/img/rework.png',
     parts: [
       { label: 'app', value: 'Next.js · TypeScript · Tailwind' },
-      { label: 'data', value: 'Prisma · Postgres' },
-      { label: 'ai', value: 'OpenAI GPT-4o' },
-      { label: 'infra', value: 'AWS S3 · NextAuth (Google)' },
+      { label: 'data', value: 'Supabase · Postgres' },
+      { label: 'ai', value: 'Claude (Anthropic API)' },
+      { label: 'infra', value: 'Vercel · Stripe · Resend' },
     ],
-    live: { label: 'rework.hellojakejohn.com', href: 'https://rework.hellojakejohn.com' },
+    live: { label: 'rework.careers', href: 'https://rework.careers' },
     repo: 'https://github.com/hellojakejohn/ReWork-App',
     about: [
-      'Upload a resume and a job description. ReWork scores the match, flags missing keywords and rewrites the weak spots, then exports a clean PDF from a few templates.',
+      'ReWork started as my Metana full-stack capstone and turned into a live product. Upload a resume, get matched to open jobs that fit, and get a tailored resume for each one.',
+      'The rule is that it never invents anything. If a job wants a skill that is not in your resume, ReWork says so instead of adding it.',
     ],
     built: [
-      'Resume upload and parsing with files stored on S3',
-      'GPT-4o analysis against a specific job post',
-      'Template system with one-click PDF export',
-      'Google sign-in with NextAuth',
+      'Resume parsing and a fit score against a specific job post',
+      'A job inventory pulled daily from public company job boards, matched by region and seniority',
+      'Tailoring with Claude that keeps every fact from the original resume and shows what changed',
+      'Free tier, paid plans on Stripe, and no-account job alerts by email',
     ],
   },
 ]
@@ -158,6 +156,6 @@ export const stack = [
   { group: 'Languages', items: ['TypeScript', 'JavaScript', 'Solidity', 'Rust (Anchor)'] },
   { group: 'Web + mobile', items: ['React', 'Next.js', 'React Native', 'Expo', 'Node.js', 'Tailwind'] },
   { group: 'Onchain', items: ['Foundry', 'OpenZeppelin', 'wagmi', 'viem', 'Permit2', 'Uniswap V3', 'Solana'] },
-  { group: 'Data + infra', items: ['Supabase', 'Postgres', 'Prisma', 'Vercel', 'AWS S3'] },
-  { group: 'AI tooling', items: ['Claude Code', 'agentic workflows', 'OpenAI API', 'ElevenLabs'] },
+  { group: 'Data + infra', items: ['Supabase', 'Postgres', 'Vercel', 'Stripe'] },
+  { group: 'AI tooling', items: ['Claude Code', 'Anthropic API', 'agentic workflows', 'ElevenLabs'] },
 ]
