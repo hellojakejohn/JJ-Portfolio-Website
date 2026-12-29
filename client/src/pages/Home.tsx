@@ -5,20 +5,28 @@ import ProjectCard, { FeatureCard } from '../components/ProjectCard'
 import { credentials, email, projects, socials, stack } from '../data/site'
 
 function Hero() {
+  const rework = projects.find((p) => p.slug === 'rework')!
   return (
     <section className="hero wrap">
       <div className="hero-text">
-        <div className="tagline">TAKING THINGS APART</div>
+        <div className="eyebrow">
+          <span className="live-dot" aria-hidden="true" />
+          Full-stack + blockchain dev · Saint Paul, MN
+        </div>
         <h1>
-          Full-stack engineer who ships <span className="accent">onchain.</span>
+          I build full-stack and onchain products. Right now that's <span className="accent">ReWork.</span>
         </h1>
         <p className="lede">
-          Hi, I'm Jake. Founding engineer at TripQuest, building AI travel quests with Solana rewards. On X and YouTube I take
-          crypto and code apart to see how they work.
+          Hi, I'm Jake. ReWork is the job-search tool I built and run: it finds jobs that fit your resume, then tailors the resume to
+          each one without inventing a thing. I also write Solidity and Solana, and in January I'm starting a YouTube channel where I
+          build crypto and AI things on screen.
         </p>
         <div className="cta-row">
-          <SectionLink id="work" className="btn btn-primary">
-            See the work
+          <a className="btn btn-primary" href={rework.live!.href} target="_blank" rel="noreferrer">
+            Try ReWork ↗
+          </a>
+          <SectionLink id="work" className="btn btn-ghost">
+            More work
           </SectionLink>
           <Link href="/resume" className="btn btn-ghost">
             Resume
@@ -26,22 +34,35 @@ function Hero() {
         </div>
         <SocialPills />
       </div>
-      <div className="hero-photo">
-        <img src="/img/jake.jpg" alt="Jake John" width={720} height={720} />
+      <div className="hero-art">
+        <div className="hero-photo">
+          <img src="/img/jake.jpg" alt="Jake John" width={720} height={720} />
+        </div>
+        <a className="hero-chip" href={rework.live!.href} target="_blank" rel="noreferrer">
+          <span className="live-dot" aria-hidden="true" /> rework.careers is live
+        </a>
       </div>
     </section>
   )
 }
 
-function Now() {
+function Facts() {
   return (
     <section className="wrap">
-      <div className="now">
-        <div className="now-prompt">$ cat now.txt</div>
-        <div className="now-body">
-          shipping ReWork · building TripQuest · starting a YouTube channel on crypto and AI in January
-        </div>
-      </div>
+      <ul className="facts">
+        <li>
+          <strong>Live, not a demo</strong>ReWork runs at rework.careers
+        </li>
+        <li>
+          <strong>Source is public</strong>ReWork, DustSweep and Welp are on GitHub
+        </li>
+        <li>
+          <strong>Metana certified</strong>Full-Stack and Solidity
+        </li>
+        <li>
+          <strong>Anthropic Academy</strong>Claude 101 and Claude Code 101
+        </li>
+      </ul>
     </section>
   )
 }
@@ -53,7 +74,7 @@ function Work() {
     <section id="work" className="wrap section">
       <div className="section-head">
         <h2>Work</h2>
-        <div className="kicker">HOVER TO TAKE ONE APART</div>
+        <div className="kicker">WHAT I'VE SHIPPED</div>
       </div>
       <FeatureCard project={featured} />
       <div className="card-grid">
@@ -65,23 +86,51 @@ function Work() {
   )
 }
 
-function Teardown() {
+const principles = [
+  { h: 'Ship it live', p: 'A link beats a mockup. ReWork and DustSweep are running in production today, and I fix them in the open.' },
+  { h: 'Say what it can\'t do', p: 'DustSweep says it is unaudited. ReWork says when a skill is missing instead of faking it. Honest copy is a feature.' },
+  { h: 'AI as leverage, not autopilot', p: 'I build fast with Claude Code and still read every diff. Tests and a live check come before anything merges.' },
+]
+
+function Principles() {
+  return (
+    <section className="wrap section">
+      <div className="section-head">
+        <h2>How I build</h2>
+      </div>
+      <div className="principles">
+        {principles.map((x, i) => (
+          <div key={x.h} className="principle">
+            <div className="num">0{i + 1}</div>
+            <h3>{x.h}</h3>
+            <p>{x.p}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+function Build() {
   const x = socials.find((s) => s.id === 'x')!
   const yt = socials.find((s) => s.id === 'youtube')!
   return (
-    <section className="wrap">
-      <div className="teardown">
+    <section className="wrap section">
+      <div className="build">
         <div>
-          <div className="kicker">COMING IN JANUARY</div>
-          <div className="teardown-title">One crypto project, taken apart.</div>
-          <p>A thread on X and a screen-recorded walkthrough on YouTube, starting in January. What it does, how it works, whether it holds up.</p>
+          <div className="kicker">STARTING IN JANUARY</div>
+          <div className="build-title">Crypto and AI, built on screen.</div>
+          <p>
+            No price calls and no hype. I take a protocol or an AI tool, build something real with it, and show what worked and what
+            didn't. Follow along on YouTube and X.
+          </p>
         </div>
         <div className="cta-row">
-          <a className="btn btn-primary" href={x.href} target="_blank" rel="noreferrer">
-            Follow on X
+          <a className="btn btn-primary" href={yt.href} target="_blank" rel="noreferrer">
+            YouTube
           </a>
-          <a className="btn btn-ghost" href={yt.href} target="_blank" rel="noreferrer">
-            Watch on YouTube
+          <a className="btn btn-ghost" href={x.href} target="_blank" rel="noreferrer">
+            Follow on X
           </a>
         </div>
       </div>
@@ -95,7 +144,7 @@ function About() {
       <div className="about-text">
         <h2>About</h2>
         <p>
-          I'm Jake, a full-stack engineer in Saint Paul, MN. I learned to build through Metana's full-stack and Solidity programs and
+          I'm Jake, a full-stack and blockchain developer in Saint Paul, MN. I learned to build through Metana's full-stack and Solidity programs and
           have been shipping since.
         </p>
         <p>
@@ -180,7 +229,7 @@ function Contact() {
     <section id="contact" className="wrap section contact">
       <div>
         <h2>Say hello</h2>
-        <p className="lede">Hiring, building something onchain, or want your project taken apart on video? Send a note.</p>
+        <p className="lede">Hiring, building something onchain, or want to talk ReWork? Send a note.</p>
         <div className="email-row">
           <code className="email">{email}</code>
           <button type="button" className="btn btn-ghost btn-sm" onClick={copy}>
@@ -212,9 +261,10 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <Now />
+      <Facts />
       <Work />
-      <Teardown />
+      <Principles />
+      <Build />
       <About />
       <Contact />
     </>

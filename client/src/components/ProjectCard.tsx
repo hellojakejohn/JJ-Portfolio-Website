@@ -1,40 +1,15 @@
 import { Link } from 'wouter'
 import type { Project } from '../data/site'
 
-// Where each part flies to when the card is taken apart (percent of the image box).
-const spots = [
-  { x: '28%', y: '18%', r: '-6deg' },
-  { x: '72%', y: '24%', r: '5deg' },
-  { x: '30%', y: '80%', r: '4deg' },
-  { x: '70%', y: '76%', r: '-5deg' },
-]
-
-function Exploded({ project }: { project: Project }) {
-  return (
-    <div className="explode" aria-hidden="true">
-      <img src={project.image} alt="" className="explode-img" loading="lazy" width={1200} height={630} />
-      {project.parts.map((part, i) => (
-        <span
-          key={part.label}
-          className="part"
-          style={{ ['--x' as string]: spots[i % 4].x, ['--y' as string]: spots[i % 4].y, ['--r' as string]: spots[i % 4].r, ['--d' as string]: `${i * 40}ms` }}
-        >
-          {part.value}
-        </span>
-      ))}
-    </div>
-  )
-}
-
 function StatusDot({ project }: { project: Project }) {
   return <span className={`status status-${project.status}`}>● {project.statusLabel}</span>
 }
 
 export default function ProjectCard({ project }: { project: Project }) {
   return (
-    <article className="card takeapart">
+    <article className="card">
       <Link href={`/work/${project.slug}`} className="card-media" aria-label={`${project.name} case study`}>
-        <Exploded project={project} />
+        <img src={project.image} alt="" loading="lazy" width={1200} height={630} />
       </Link>
       <div className="card-body">
         <div className="card-head">
@@ -60,40 +35,32 @@ export default function ProjectCard({ project }: { project: Project }) {
 
 export function FeatureCard({ project }: { project: Project }) {
   return (
-    <article className="feature takeapart">
+    <article className="feature">
       <div className="feature-text">
-        <div className="kicker kicker-feature">
+        <div className="kicker">
           {project.role.toUpperCase()} · {project.when.toUpperCase()}
         </div>
         <h3>{project.name}</h3>
-        <p>
-          {project.oneLiner} I've built the mobile app, the onchain program and the backend since the first commit.
-        </p>
-        <div className="feature-links">
-          <Link href={`/work/${project.slug}`} className="feature-link">
-            Read the case study →
-          </Link>
+        <p>{project.oneLiner}</p>
+        <ul className="feature-list">
+          {project.built.map((b) => (
+            <li key={b}>{b}</li>
+          ))}
+        </ul>
+        <div className="cta-row">
           {project.live ? (
-            <a href={project.live.href} target="_blank" rel="noreferrer" className="feature-link">
-              {project.live.label} ↗
+            <a href={project.live.href} target="_blank" rel="noreferrer" className="btn btn-primary">
+              Try it at {project.live.label} ↗
             </a>
           ) : null}
+          <Link href={`/work/${project.slug}`} className="btn btn-ghost">
+            Case study
+          </Link>
         </div>
       </div>
-      <div className="feature-side">
-        <Link href={`/work/${project.slug}`} className="card-media feature-media" aria-label={`${project.name} case study`}>
-          <Exploded project={project} />
-        </Link>
-        <dl className="parts-list">
-          <div className="parts-title">PARTS</div>
-          {project.parts.map((p) => (
-            <div key={p.label} className="parts-row">
-              <dt>{p.label}</dt>
-              <dd>{p.value}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
+      <a className="shot" href={project.live?.href} target="_blank" rel="noreferrer" aria-label={`Open ${project.name}`}>
+        <img src={project.image} alt={`${project.name} home page`} width={1200} height={630} />
+      </a>
     </article>
   )
 }
