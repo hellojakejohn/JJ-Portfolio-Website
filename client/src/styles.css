@@ -79,20 +79,23 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   transition: background-color 0.3s ease, color 0.3s ease;
-  cursor: url('/img/cursor.png') 14 2, auto;
+  cursor: url('/img/cursor.png') 16 5, auto;
+  cursor: -webkit-image-set(url('/img/cursor.png') 1x, url('/img/cursor@2x.png') 2x) 16 5, auto;
 }
 
 a,
 button,
 label,
 [role='button'] {
-  cursor: url('/img/cursor.png') 14 2, pointer;
+  cursor: url('/img/cursor-point.png') 12 5, pointer;
+  cursor: -webkit-image-set(url('/img/cursor-point.png') 1x, url('/img/cursor-point@2x.png') 2x) 12 5, pointer;
 }
 
 /* grab while the mouse is down */
 body:active,
 body:active * {
-  cursor: url('/img/cursor-grab.png') 16 16, grabbing;
+  cursor: url('/img/cursor-grab.png') 20 22, grabbing;
+  cursor: -webkit-image-set(url('/img/cursor-grab.png') 1x, url('/img/cursor-grab@2x.png') 2x) 20 22, grabbing;
 }
 input,
 textarea,
