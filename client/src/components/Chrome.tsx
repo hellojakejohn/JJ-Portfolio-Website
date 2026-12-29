@@ -116,7 +116,7 @@ export function Footer() {
   return (
     <footer className="footer">
       <div className="wrap footer-inner">
-        <div className="tagline">TAKING THINGS APART</div>
+        <div className="tagline">FULL-STACK · ONCHAIN · SAINT PAUL</div>
         <div className="footer-links">
           {socials.map((s) => (
             <a key={s.id} href={s.href} target="_blank" rel="noreferrer" aria-label={s.label} title={s.label}>

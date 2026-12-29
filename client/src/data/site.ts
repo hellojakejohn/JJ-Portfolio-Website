@@ -31,6 +31,35 @@ export const email = 'hellojakejohn@gmail.com'
 
 export const projects: Project[] = [
   {
+    slug: 'rework',
+    name: 'ReWork',
+    status: 'live',
+    statusLabel: 'Live · rework.careers',
+    role: 'Solo build',
+    when: '2025 to now',
+    oneLiner: 'Finds jobs that fit your resume, then tailors the resume to each one without making anything up.',
+    image: '/img/rework.jpg',
+    parts: [
+      { label: 'app', value: 'Next.js · TypeScript · Tailwind' },
+      { label: 'data', value: 'Supabase · Postgres' },
+      { label: 'ai', value: 'Claude (Anthropic API)' },
+      { label: 'infra', value: 'Vercel · Stripe · Resend' },
+    ],
+    live: { label: 'rework.careers', href: 'https://rework.careers' },
+    repo: 'https://github.com/hellojakejohn/ReWork-App',
+    about: [
+      'ReWork started as my Metana full-stack capstone and turned into a live product. Upload a resume, get matched to open jobs that fit, and get a tailored resume for each one.',
+      'The rule is that it never invents anything. If a job wants a skill that is not in your resume, ReWork says so instead of adding it.',
+    ],
+    built: [
+      'Resume parsing and a fit score against a specific job post',
+      'A job inventory pulled daily from public company job boards, matched by region and seniority',
+      'Tailoring with Claude that keeps every fact from the original resume and shows what changed',
+      'Free tier, paid plans on Stripe, and no-account job alerts by email',
+    ],
+    featured: true,
+  },
+  {
     slug: 'tripquest',
     name: 'TripQuest',
     status: 'building',
@@ -56,7 +85,6 @@ export const projects: Project[] = [
       'Supabase backend: auth, Postgres schema, edge functions',
       'Voice features on ElevenLabs Conversational AI',
     ],
-    featured: true,
   },
   {
     slug: 'dustsweep',
@@ -93,7 +121,7 @@ export const projects: Project[] = [
     statusLabel: 'Sepolia · Solidity capstone',
     role: 'Metana Solidity capstone',
     when: '2026',
-    oneLiner: 'Onchain reviews for Saint Paul businesses that pay you in WELP.',
+    oneLiner: 'Onchain reviews nobody can delete, with WELP rewards you spend at local businesses.',
     image: '/img/welp.jpg',
     parts: [
       { label: 'contracts', value: 'Solidity 0.8.20 · Foundry · OpenZeppelin v5' },
@@ -111,34 +139,6 @@ export const projects: Project[] = [
       'RewardsVault: tier-based rewards (Bronze, Silver, Gold) read from on-chain reputation',
       'WelpToken: ERC-20, mint restricted to the vault, pausable',
       'Wallet-gated Next.js front end with review content pinned to IPFS',
-    ],
-  },
-  {
-    slug: 'rework',
-    name: 'ReWork',
-    status: 'live',
-    statusLabel: 'Live · rework.careers',
-    role: 'Solo build',
-    when: '2025 to now',
-    oneLiner: 'Finds jobs that fit your resume, then tailors the resume to each one without making anything up.',
-    image: '/img/rework.png',
-    parts: [
-      { label: 'app', value: 'Next.js · TypeScript · Tailwind' },
-      { label: 'data', value: 'Supabase · Postgres' },
-      { label: 'ai', value: 'Claude (Anthropic API)' },
-      { label: 'infra', value: 'Vercel · Stripe · Resend' },
-    ],
-    live: { label: 'rework.careers', href: 'https://rework.careers' },
-    repo: 'https://github.com/hellojakejohn/ReWork-App',
-    about: [
-      'ReWork started as my Metana full-stack capstone and turned into a live product. Upload a resume, get matched to open jobs that fit, and get a tailored resume for each one.',
-      'The rule is that it never invents anything. If a job wants a skill that is not in your resume, ReWork says so instead of adding it.',
-    ],
-    built: [
-      'Resume parsing and a fit score against a specific job post',
-      'A job inventory pulled daily from public company job boards, matched by region and seniority',
-      'Tailoring with Claude that keeps every fact from the original resume and shows what changed',
-      'Free tier, paid plans on Stripe, and no-account job alerts by email',
     ],
   },
 ]
