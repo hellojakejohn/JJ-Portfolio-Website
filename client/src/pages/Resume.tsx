@@ -34,7 +34,7 @@ export default function Resume() {
           <h2>Summary</h2>
           <p>
             Full-stack engineer building on Web2 and onchain. Founding engineer at TripQuest. Ships fast with AI tooling (Claude
-            Code, agentic workflows). Came to software from professional kitchens and film production.
+            Code, agentic workflows).
           </p>
         </section>
 
